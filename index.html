@@ -15,27 +15,12 @@ body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-.top{
- position:sticky;top:0;z-index:50;background:white;
- border-bottom:1px solid var(--line);
-}
-.topinner{
- max-width:1250px;margin:auto;padding:13px 20px;
- display:flex;align-items:center;gap:15px;
-}
+.top{position:sticky;top:0;z-index:50;background:white;border-bottom:1px solid var(--line)}
+.topinner{max-width:1250px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:15px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--p);font-size:20px;white-space:nowrap}
-.logo{
- width:38px;height:38px;border-radius:12px;background:var(--p);
- color:white;display:grid;place-items:center;font-size:22px;
-}
-.menu{
- border:0;background:#f0ecff;color:var(--p);
- width:40px;height:40px;border-radius:11px;font-size:21px;
-}
-.search{
- flex:1;display:flex;background:#f5f4f9;
- border:1px solid var(--line);border-radius:11px;overflow:hidden;
-}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--p);color:white;display:grid;place-items:center;font-size:22px}
+.menu{border:0;background:#f0ecff;color:var(--p);width:40px;height:40px;border-radius:11px;font-size:21px}
+.search{flex:1;display:flex;background:#f5f4f9;border:1px solid var(--line);border-radius:11px;overflow:hidden}
 .search input{width:100%;min-width:0;padding:13px;border:0;outline:none;background:transparent}
 .search button{border:0;background:var(--p);color:white;padding:0 20px;font-weight:bold}
 .actions{display:flex;gap:8px}
@@ -43,26 +28,15 @@ a{text-decoration:none;color:inherit}
 .wrap{max-width:1250px;margin:auto;padding:22px 20px 100px}
 .page{display:none}
 .page.active{display:block}
-.sidebar{
- position:fixed;top:0;left:-290px;width:275px;height:100%;
- background:white;z-index:101;padding:22px;
- box-shadow:var(--shadow);transition:.25s;overflow-y:auto;
-}
+.sidebar{position:fixed;top:0;left:-290px;width:275px;height:100%;background:white;z-index:101;padding:22px;box-shadow:var(--shadow);transition:.25s;overflow-y:auto}
 .sidebar.open{left:0}
 .overlay{position:fixed;inset:0;background:#0007;z-index:100;display:none}
 .overlay.show{display:block}
 .sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
 .sidehead button{border:0;padding:9px;border-radius:8px}
-.navlink{
- display:block;padding:13px;margin:4px 0;border-radius:10px;
- color:#44445a;font-weight:bold;cursor:pointer;
-}
+.navlink{display:block;padding:13px;margin:4px 0;border-radius:10px;color:#44445a;font-weight:bold;cursor:pointer}
 .navlink:hover{background:#f1edff;color:var(--p)}
-.hero{
- background:linear-gradient(115deg,#382078,#8058f0);
- color:white;padding:38px;border-radius:22px;
- display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:20px;
-}
+.hero{background:linear-gradient(115deg,#382078,#8058f0);color:white;padding:38px;border-radius:22px;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:20px}
 .hero h1{font-size:clamp(30px,5vw,48px);margin:13px 0;line-height:1.12}
 .hero p{color:#e6deff;line-height:1.7;max-width:550px}
 .heroart{text-align:center;font-size:125px}
@@ -74,18 +48,12 @@ a{text-decoration:none;color:inherit}
 .heading h2{font-size:22px}
 .heading button{border:0;background:transparent;color:var(--p);font-weight:bold}
 .categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
-.category{
- background:white;border:1px solid var(--line);border-radius:15px;
- padding:18px 7px;text-align:center;cursor:pointer;
-}
+.category{background:white;border:1px solid var(--line);border-radius:15px;padding:18px 7px;text-align:center;cursor:pointer}
 .category:hover,.store:hover{border-color:var(--p);transform:translateY(-3px)}
 .category span{font-size:32px;display:block;margin-bottom:8px}
 .category b{font-size:13px}
 .stores{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
-.store{
- background:white;border:1px solid var(--line);border-radius:14px;
- padding:14px 6px;text-align:center;cursor:pointer;
-}
+.store{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center;cursor:pointer;transition:.2s}
 .store img{width:42px;height:42px;object-fit:contain;margin-bottom:8px}
 .store b{display:block;font-size:13px}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
@@ -108,7 +76,7 @@ a{text-decoration:none;color:inherit}
 .field{flex:1;min-width:140px;padding:13px;border:1px solid #dedbe8;border-radius:9px;outline:none}
 .field:focus{border-color:var(--p)}
 .results{margin-top:18px}
-.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .empty{text-align:center;padding:35px;background:white;border:1px dashed #d8d2e8;border-radius:13px;color:var(--muted)}
 .note{background:#f1edff;color:#5b43ad;padding:13px;border-radius:10px;margin-top:15px;font-size:13px;line-height:1.6}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -119,11 +87,7 @@ a{text-decoration:none;color:inherit}
 .abouthero p{line-height:1.8;margin-top:12px;color:#eee8ff}
 footer{background:#21183c;color:white;text-align:center;padding:30px 15px;margin-top:30px}
 footer p{color:#c9c1dc;font-size:13px;margin-top:9px}
-.mobile{
- display:none;position:fixed;bottom:0;left:0;width:100%;
- background:white;border-top:1px solid var(--line);z-index:60;
- justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
-}
+.mobile{display:none;position:fixed;bottom:0;left:0;width:100%;background:white;border-top:1px solid var(--line);z-index:60;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom))}
 .mobile button{border:0;background:transparent;color:#777;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
 .mobile button span{font-size:20px}
 .mobile button.active{color:var(--p);font-weight:bold}
@@ -183,8 +147,8 @@ footer p{color:#c9c1dc;font-size:13px;margin-top:9px}
   <button class="menu" onclick="openMenu()">☰</button>
   <div class="brand"><div class="logo">P</div> PRAVIXO BAZAR</div>
   <div class="search">
-   <input id="topSearch" placeholder="Search products..." onkeydown="if(event.key==='Enter')topSearch()">
-   <button onclick="topSearch()">Search</button>
+   <input id="topSearch" placeholder="Search products..." onkeydown="if(event.key==='Enter')doTopSearch()">
+   <button onclick="doTopSearch()">Search</button>
   </div>
   <div class="actions">
    <button onclick="go('wishlist')">♡</button>
@@ -202,8 +166,8 @@ footer p{color:#c9c1dc;font-size:13px;margin-top:9px}
    <h1>Everything You Need, In One Place.</h1>
    <p>Discover products, explore popular stores and compare shopping options from one place.</p>
    <div class="herosearch">
-    <input id="heroSearch" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')heroSearch()">
-    <button onclick="heroSearch()">Search →</button>
+    <input id="heroSearch" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')doHeroSearch()">
+    <button onclick="doHeroSearch()">Search →</button>
    </div>
   </div>
   <div class="heroart">🛍️</div>
@@ -404,6 +368,12 @@ function save(){
  }catch(e){alert("Browser storage is unavailable.");}
 }
 
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
 function openMenu(){
  document.getElementById("sidebar").classList.add("open");
  document.getElementById("overlay").classList.add("show");
@@ -412,6 +382,7 @@ function closeMenu(){
  document.getElementById("sidebar").classList.remove("open");
  document.getElementById("overlay").classList.remove("show");
 }
+
 function go(id){
  document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
  const page=document.getElementById(id);
@@ -433,6 +404,6 @@ function storeCard(s){
  <img src="${logo}" alt="${s.name}" onerror="this.style.visibility='hidden'">
  <b>${s.name}</b></div>`;
 }
+
 function renderStores(){
- document.getElementById("homeStores").innerHTML=stores.slice(0,6).map(storeCard).join("");
- document.getElementById("allStores").innerHTML=stores.map
+ document.getEleme
