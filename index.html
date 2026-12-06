@@ -3,486 +3,436 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PRAVIXO BAZAR | Smart Shopping</title>
-
+<title>PRAVIXO BAZAR - Smart Shopping</title>
 <style>
 :root{
-  --purple:#6c45e8;
-  --purple-dark:#5030c5;
-  --light:#f7f6fc;
-  --white:#ffffff;
-  --text:#202033;
-  --muted:#77778c;
-  --border:#eceaf4;
-  --shadow:0 8px 30px rgba(40,25,90,.07);
+ --p:#7047e8;--pd:#5130bb;--bg:#f7f7fb;
+ --white:#fff;--ink:#202039;--muted:#77778b;
+ --line:#eae8f1;--shadow:0 8px 28px #28204b0c;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:var(--light);
-  color:var(--text);
-}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
 button,input,select{font:inherit}
 button{cursor:pointer}
 a{text-decoration:none;color:inherit}
-header{
-  background:white;
-  position:sticky;top:0;z-index:50;
-  border-bottom:1px solid var(--border);
+.top{
+ position:sticky;top:0;z-index:50;background:white;
+ border-bottom:1px solid var(--line);
 }
-.topbar{
-  max-width:1250px;margin:auto;padding:14px 20px;
-  display:flex;align-items:center;gap:18px;
+.topinner{
+ max-width:1250px;margin:auto;padding:13px 20px;
+ display:flex;align-items:center;gap:15px;
 }
-.brand{
-  display:flex;align-items:center;gap:9px;
-  font-size:21px;font-weight:900;color:var(--purple);
-  white-space:nowrap;
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;color:var(--p);font-size:20px;white-space:nowrap}
+.logo{
+ width:38px;height:38px;border-radius:12px;background:var(--p);
+ color:white;display:grid;place-items:center;font-size:22px;
 }
-.brand-icon{
-  background:var(--purple);color:white;
-  width:38px;height:38px;border-radius:12px;
-  display:grid;place-items:center;font-size:21px;
+.menu{
+ border:0;background:#f0ecff;color:var(--p);
+ width:40px;height:40px;border-radius:11px;font-size:21px;
 }
-.menu-btn{
-  border:0;background:#f1edff;color:var(--purple);
-  width:40px;height:40px;border-radius:12px;font-size:21px;
+.search{
+ flex:1;display:flex;background:#f5f4f9;
+ border:1px solid var(--line);border-radius:11px;overflow:hidden;
 }
-.searchbar{
-  flex:1;display:flex;background:#f5f3fa;
-  border:1px solid var(--border);border-radius:12px;
-  overflow:hidden;max-width:580px;
-}
-.searchbar input{
-  border:0;background:transparent;padding:13px;
-  outline:none;min-width:0;flex:1;
-}
-.searchbar button{
-  background:var(--purple);color:white;border:0;
-  padding:0 20px;font-weight:bold;
-}
-.header-actions{display:flex;gap:10px}
-.icon-btn{
-  border:1px solid var(--border);background:white;
-  border-radius:12px;padding:10px 12px;
-  color:var(--text);font-size:17px;
-}
-.layout{max-width:1250px;margin:auto;padding:22px 20px 100px}
+.search input{width:100%;min-width:0;padding:13px;border:0;outline:none;background:transparent}
+.search button{border:0;background:var(--p);color:white;padding:0 20px;font-weight:bold}
+.actions{display:flex;gap:8px}
+.actions button{border:1px solid var(--line);background:white;border-radius:10px;padding:10px}
+.wrap{max-width:1250px;margin:auto;padding:22px 20px 100px}
 .page{display:none}
 .page.active{display:block}
 .sidebar{
-  position:fixed;z-index:100;top:0;left:-290px;
-  width:280px;height:100%;background:white;
-  box-shadow:var(--shadow);padding:22px;
-  transition:.25s;overflow-y:auto;
+ position:fixed;top:0;left:-290px;width:275px;height:100%;
+ background:white;z-index:101;padding:22px;
+ box-shadow:var(--shadow);transition:.25s;overflow-y:auto;
 }
 .sidebar.open{left:0}
-.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.close-btn{border:0;background:#f2effb;padding:9px 12px;border-radius:9px}
-.side-link{
-  display:flex;align-items:center;gap:13px;
-  padding:13px 12px;border-radius:10px;
-  color:#44445b;margin:4px 0;font-weight:600;
-}
-.side-link:hover{background:#f2efff;color:var(--purple)}
-.overlay{
-  display:none;position:fixed;inset:0;
-  background:#17102b66;z-index:90;
-}
+.overlay{position:fixed;inset:0;background:#0007;z-index:100;display:none}
 .overlay.show{display:block}
+.sidehead{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sidehead button{border:0;padding:9px;border-radius:8px}
+.navlink{
+ display:block;padding:13px;margin:4px 0;border-radius:10px;
+ color:#44445a;font-weight:bold;cursor:pointer;
+}
+.navlink:hover{background:#f1edff;color:var(--p)}
 .hero{
-  background:linear-gradient(115deg,#382078,#7652ec);
-  color:white;border-radius:22px;padding:38px;
-  display:grid;grid-template-columns:1.4fr 1fr;
-  gap:20px;align-items:center;overflow:hidden;
+ background:linear-gradient(115deg,#382078,#8058f0);
+ color:white;padding:38px;border-radius:22px;
+ display:grid;grid-template-columns:1.5fr 1fr;align-items:center;gap:20px;
 }
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:12px 0}
-.hero p{color:#e7dfff;line-height:1.7;max-width:520px}
-.hero .hero-search{
-  display:flex;background:white;border-radius:12px;
-  overflow:hidden;margin-top:22px;max-width:500px;
-}
-.hero-search input{flex:1;min-width:0;border:0;padding:14px;outline:none}
-.hero-search button{border:0;background:#ffca55;padding:0 18px;font-weight:bold;color:#32204f}
-.hero-art{font-size:120px;text-align:center;filter:drop-shadow(0 12px 18px #160b4055)}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:13px 0;line-height:1.12}
+.hero p{color:#e6deff;line-height:1.7;max-width:550px}
+.heroart{text-align:center;font-size:125px}
+.herosearch{display:flex;background:white;border-radius:10px;overflow:hidden;margin-top:22px;max-width:500px}
+.herosearch input{flex:1;min-width:0;border:0;outline:0;padding:14px}
+.herosearch button{border:0;background:#ffd16a;padding:0 17px;font-weight:bold}
 .section{margin-top:32px}
-.section-head{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin-bottom:17px;
-}
-.section-head h2{font-size:22px}
-.section-head button{
-  border:0;background:transparent;color:var(--purple);font-weight:bold;
-}
-.category-grid{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:14px;
-}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.heading h2{font-size:22px}
+.heading button{border:0;background:transparent;color:var(--p);font-weight:bold}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
 .category{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;padding:18px 8px;text-align:center;
-  transition:.2s;cursor:pointer;
+ background:white;border:1px solid var(--line);border-radius:15px;
+ padding:18px 7px;text-align:center;cursor:pointer;
 }
-.category:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.category .emoji{font-size:33px;margin-bottom:9px}
-.category strong{font-size:13px}
-.store-grid{
-  display:grid;grid-template-columns:repeat(6,1fr);gap:13px;
-}
+.category:hover,.store:hover{border-color:var(--p);transform:translateY(-3px)}
+.category span{font-size:32px;display:block;margin-bottom:8px}
+.category b{font-size:13px}
+.stores{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
 .store{
-  background:white;border:1px solid var(--border);
-  padding:15px 8px;border-radius:15px;text-align:center;
-  transition:.2s;cursor:pointer;
+ background:white;border:1px solid var(--line);border-radius:14px;
+ padding:14px 6px;text-align:center;cursor:pointer;
 }
-.store:hover{border-color:var(--purple);transform:translateY(-3px)}
-.store img{width:42px;height:42px;object-fit:contain;margin-bottom:9px}
-.store strong{display:block;font-size:13px}
-.product-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-}
-.product{
-  background:white;border:1px solid var(--border);
-  border-radius:16px;overflow:hidden;position:relative;
-  transition:.2s;
-}
-.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.store img{width:42px;height:42px;object-fit:contain;margin-bottom:8px}
+.store b{display:block;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.product{background:white;border:1px solid var(--line);border-radius:15px;overflow:hidden;position:relative}
 .product img{width:100%;height:175px;object-fit:cover;background:#eee}
-.product-info{padding:14px}
-.product-info h3{font-size:14px;line-height:1.4;min-height:38px}
-.product-info p{font-size:12px;color:var(--muted);margin:7px 0}
-.product-info .price{font-weight:800;color:var(--purple);font-size:17px}
-.product-actions{display:flex;gap:8px;margin-top:12px}
-.btn{
-  border:0;border-radius:10px;padding:11px 15px;
-  background:var(--purple);color:white;font-weight:bold;
-}
-.btn:hover{background:var(--purple-dark)}
-.btn-outline{
-  background:white;color:var(--purple);
-  border:1px solid var(--purple);
-}
-.btn-small{padding:9px 11px;font-size:12px}
-.heart{
-  position:absolute;top:10px;right:10px;
-  border:0;background:white;width:34px;height:34px;
-  border-radius:50%;font-size:18px;box-shadow:0 2px 10px #0002;
-}
-.panel{
-  background:white;border:1px solid var(--border);
-  border-radius:17px;padding:22px;margin-top:18px;
-}
-.panel h2{margin-bottom:10px}
+.productinfo{padding:13px}
+.productinfo h3{font-size:14px;min-height:35px;line-height:1.4}
+.productinfo p{color:var(--muted);font-size:12px;margin:7px 0}
+.price{color:var(--p);font-weight:bold}
+.heart{position:absolute;right:10px;top:10px;border:0;background:white;border-radius:50%;width:35px;height:35px;font-size:18px}
+.productbuttons{display:flex;gap:7px;margin-top:12px}
+.btn{border:0;background:var(--p);color:white;border-radius:9px;padding:11px 14px;font-weight:bold}
+.btn:hover{background:var(--pd)}
+.outline{background:white;color:var(--p);border:1px solid var(--p)}
+.small{font-size:12px;padding:9px 10px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:18px}
+.panel h2{margin-bottom:9px}
 .muted{color:var(--muted);font-size:14px;line-height:1.6}
-.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
-.field{
-  flex:1;min-width:150px;padding:13px;
-  border:1px solid #dedbe9;border-radius:10px;
-  outline:none;background:white;
-}
-.field:focus{border-color:var(--purple)}
-.result-list{margin-top:18px}
-.result-item{
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;padding:14px 0;border-bottom:1px solid var(--border);
-}
-.result-item:last-child{border:0}
-.empty{
-  padding:35px 15px;text-align:center;color:var(--muted);
-  background:white;border:1px dashed #d8d2e9;border-radius:14px;
-}
-.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.feature{
-  background:white;border:1px solid var(--border);
-  border-radius:15px;padding:20px;
-}
-.feature .emoji{font-size:30px}
+.fields{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.field{flex:1;min-width:140px;padding:13px;border:1px solid #dedbe8;border-radius:9px;outline:none}
+.field:focus{border-color:var(--p)}
+.results{margin-top:18px}
+.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.empty{text-align:center;padding:35px;background:white;border:1px dashed #d8d2e8;border-radius:13px;color:var(--muted)}
+.note{background:#f1edff;color:#5b43ad;padding:13px;border-radius:10px;margin-top:15px;font-size:13px;line-height:1.6}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.feature{background:white;border:1px solid var(--line);padding:20px;border-radius:14px}
+.feature span{font-size:30px}
 .feature h3{margin:10px 0}
-.store-note{
-  background:#f3efff;color:#5d42b8;padding:13px;
-  border-radius:10px;font-size:13px;line-height:1.5;margin-top:15px;
+.abouthero{background:linear-gradient(115deg,#382078,#8058f0);color:white;border-radius:18px;padding:32px}
+.abouthero p{line-height:1.8;margin-top:12px;color:#eee8ff}
+footer{background:#21183c;color:white;text-align:center;padding:30px 15px;margin-top:30px}
+footer p{color:#c9c1dc;font-size:13px;margin-top:9px}
+.mobile{
+ display:none;position:fixed;bottom:0;left:0;width:100%;
+ background:white;border-top:1px solid var(--line);z-index:60;
+ justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));
 }
-footer{
-  background:#21183d;color:white;padding:30px 20px;
-  text-align:center;margin-top:30px;
-}
-footer p{color:#c9c2dc;font-size:13px;margin-top:9px}
-.mobile-nav{
-  display:none;position:fixed;bottom:0;left:0;width:100%;
-  background:white;border-top:1px solid var(--border);
-  z-index:60;padding:9px 5px calc(9px + env(safe-area-inset-bottom));
-  justify-content:space-around;
-}
-.mobile-nav button{
-  border:0;background:transparent;color:#777;
-  display:flex;flex-direction:column;align-items:center;
-  gap:4px;font-size:11px;min-width:55px;
-}
-.mobile-nav button span{font-size:20px}
-.mobile-nav button.active{color:var(--purple);font-weight:bold}
-.about-hero{
-  background:linear-gradient(120deg,#40247f,#805cf1);
-  color:white;padding:32px;border-radius:20px;
-}
-.about-hero p{line-height:1.8;margin-top:12px;color:#eee8ff}
+.mobile button{border:0;background:transparent;color:#777;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.mobile button span{font-size:20px}
+.mobile button.active{color:var(--p);font-weight:bold}
 @media(max-width:850px){
-  .category-grid{grid-template-columns:repeat(3,1fr)}
-  .store-grid{grid-template-columns:repeat(3,1fr)}
-  .product-grid{grid-template-columns:repeat(2,1fr)}
-  .hero{grid-template-columns:1fr;padding:27px}
-  .hero-art{display:none}
-  .feature-grid{grid-template-columns:1fr 1fr}
-  .header-actions{display:none}
+ .categories,.stores{grid-template-columns:repeat(3,1fr)}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .hero{grid-template-columns:1fr}
+ .heroart{display:none}
+ .features{grid-template-columns:1fr 1fr}
 }
-@media(max-width:520px){
-  .topbar{padding:10px;gap:9px;flex-wrap:wrap}
-  .brand{font-size:17px}
-  .brand-icon{width:34px;height:34px}
-  .searchbar{order:3;max-width:none;flex-basis:100%}
-  .layout{padding:15px 12px 95px}
-  .hero{padding:24px 19px;border-radius:17px}
-  .hero h1{font-size:32px}
-  .section-head h2{font-size:19px}
-  .category-grid{gap:9px}
-  .category{padding:14px 5px}
-  .category .emoji{font-size:27px}
-  .store-grid{gap:9px}
-  .store{padding:13px 5px}
-  .product-grid{gap:10px}
-  .product img{height:135px}
-  .product-info{padding:10px}
-  .product-info h3{font-size:13px}
-  .product-actions{flex-direction:column}
-  .feature-grid{grid-template-columns:1fr}
-  .mobile-nav{display:flex}
-  .panel{padding:16px}
-  .result-item{align-items:flex-start}
+@media(max-width:550px){
+ .topinner{padding:10px;gap:9px;flex-wrap:wrap}
+ .brand{font-size:16px}
+ .logo{width:34px;height:34px}
+ .search{order:3;flex-basis:100%}
+ .actions{display:none}
+ .wrap{padding:15px 12px 95px}
+ .hero{padding:23px 18px}
+ .hero h1{font-size:32px}
+ .categories{gap:8px}
+ .category{padding:13px 4px}
+ .category span{font-size:26px}
+ .stores{gap:8px}
+ .store{padding:12px 4px}
+ .products{gap:9px}
+ .product img{height:135px}
+ .productinfo{padding:10px}
+ .productbuttons{flex-direction:column}
+ .features{grid-template-columns:1fr}
+ .mobile{display:flex}
+ .panel{padding:16px}
 }
 </style>
 </head>
-
 <body>
 
 <div class="overlay" id="overlay" onclick="closeMenu()"></div>
 
 <aside class="sidebar" id="sidebar">
-  <div class="side-head">
-    <div class="brand"><div class="brand-icon">P</div> PRAVIXO</div>
-    <button class="close-btn" onclick="closeMenu()">✕</button>
-  </div>
-  <a class="side-link" onclick="go('home')">🏠 Home</a>
-  <a class="side-link" onclick="go('stores')">🏬 All Stores</a>
-  <a class="side-link" onclick="go('search')">🔎 Smart Search</a>
-  <a class="side-link" onclick="go('compare')">⚖️ Price Compare</a>
-  <a class="side-link" onclick="go('budget')">💰 Budget Shopping</a>
-  <a class="side-link" onclick="go('wishlist')">❤️ Wishlist</a>
-  <a class="side-link" onclick="go('alerts')">🔔 Price Alerts</a>
-  <a class="side-link" onclick="go('assistant')">🤖 Shopping Assistant</a>
-  <a class="side-link" onclick="go('about')">ℹ️ About Us</a>
+ <div class="sidehead">
+  <div class="brand"><div class="logo">P</div> PRAVIXO</div>
+  <button onclick="closeMenu()">✕</button>
+ </div>
+ <div class="navlink" onclick="go('home')">🏠 Home</div>
+ <div class="navlink" onclick="go('stores')">🏬 All Stores</div>
+ <div class="navlink" onclick="go('search')">🔎 Smart Search</div>
+ <div class="navlink" onclick="go('compare')">⚖️ Compare Prices</div>
+ <div class="navlink" onclick="go('budget')">💰 Budget Shopping</div>
+ <div class="navlink" onclick="go('wishlist')">❤️ Wishlist</div>
+ <div class="navlink" onclick="go('alerts')">🔔 Price Alerts</div>
+ <div class="navlink" onclick="go('assistant')">🤖 Shopping Assistant</div>
+ <div class="navlink" onclick="go('about')">ℹ️ About Us</div>
 </aside>
 
-<header>
-  <div class="topbar">
-    <button class="menu-btn" onclick="openMenu()">☰</button>
-    <div class="brand"><div class="brand-icon">P</div> PRAVIXO BAZAR</div>
-    <div class="searchbar">
-      <input id="topSearch" placeholder="Search products, brands..." onkeydown="if(event.key==='Enter')searchProducts()">
-      <button onclick="searchProducts()">Search</button>
-    </div>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="go('wishlist')">♡</button>
-      <button class="icon-btn" onclick="go('compare')">⚖</button>
-    </div>
+<header class="top">
+ <div class="topinner">
+  <button class="menu" onclick="openMenu()">☰</button>
+  <div class="brand"><div class="logo">P</div> PRAVIXO BAZAR</div>
+  <div class="search">
+   <input id="topSearch" placeholder="Search products..." onkeydown="if(event.key==='Enter')topSearch()">
+   <button onclick="topSearch()">Search</button>
   </div>
+  <div class="actions">
+   <button onclick="go('wishlist')">♡</button>
+   <button onclick="go('compare')">⚖</button>
+  </div>
+ </div>
 </header>
 
-<main class="layout">
+<main class="wrap">
 
-<!-- HOME -->
 <section class="page active" id="home">
-  <div class="hero">
-    <div>
-      <span>WELCOME TO PRAVIXO BAZAR</span>
-      <h1>Everything You Need, In One Place.</h1>
-      <p>Discover products, explore popular stores and compare shopping options — all from one place.</p>
-      <div class="hero-search">
-        <input id="heroSearch" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')searchProducts(true)">
-        <button onclick="searchProducts(true)">Search →</button>
-      </div>
-    </div>
-    <div class="hero-art">🛍️</div>
+ <div class="hero">
+  <div>
+   <span>WELCOME TO PRAVIXO BAZAR</span>
+   <h1>Everything You Need, In One Place.</h1>
+   <p>Discover products, explore popular stores and compare shopping options from one place.</p>
+   <div class="herosearch">
+    <input id="heroSearch" placeholder="What are you looking for?" onkeydown="if(event.key==='Enter')heroSearch()">
+    <button onclick="heroSearch()">Search →</button>
+   </div>
   </div>
+  <div class="heroart">🛍️</div>
+ </div>
 
-  <div class="section">
-    <div class="section-head"><h2>Shop by Category</h2><button onclick="go('search')">Explore →</button></div>
-    <div class="category-grid">
-      <div class="category" onclick="categorySearch('Fashion')"><div class="emoji">👕</div><strong>Fashion</strong></div>
-      <div class="category" onclick="categorySearch('Mobiles')"><div class="emoji">📱</div><strong>Mobiles</strong></div>
-      <div class="category" onclick="categorySearch('Electronics')"><div class="emoji">💻</div><strong>Electronics</strong></div>
-      <div class="category" onclick="categorySearch('Watches')"><div class="emoji">⌚</div><strong>Watches</strong></div>
-      <div class="category" onclick="categorySearch('Beauty')"><div class="emoji">💄</div><strong>Beauty</strong></div>
-      <div class="category" onclick="categorySearch('Home')"><div class="emoji">🏠</div><strong>Home</strong></div>
-    </div>
+ <div class="section">
+  <div class="heading"><h2>Shop by Category</h2></div>
+  <div class="categories">
+   <div class="category" onclick="categorySearch('Fashion')"><span>👕</span><b>Fashion</b></div>
+   <div class="category" onclick="categorySearch('Mobiles')"><span>📱</span><b>Mobiles</b></div>
+   <div class="category" onclick="categorySearch('Electronics')"><span>💻</span><b>Electronics</b></div>
+   <div class="category" onclick="categorySearch('Watches')"><span>⌚</span><b>Watches</b></div>
+   <div class="category" onclick="categorySearch('Beauty')"><span>💄</span><b>Beauty</b></div>
+   <div class="category" onclick="categorySearch('Home')"><span>🏠</span><b>Home</b></div>
   </div>
+ </div>
 
-  <div class="section">
-    <div class="section-head"><h2>Popular Stores</h2><button onclick="go('stores')">View All →</button></div>
-    <div class="store-grid" id="homeStores"></div>
-  </div>
+ <div class="section">
+  <div class="heading"><h2>Popular Stores</h2><button onclick="go('stores')">View All →</button></div>
+  <div class="stores" id="homeStores"></div>
+ </div>
 
-  <div class="section">
-    <div class="section-head"><h2>Trending Products</h2><button onclick="go('search')">Explore More →</button></div>
-    <div class="product-grid" id="homeProducts"></div>
-    <div class="store-note">Product images shown here are illustrative examples. Prices and availability are not live store data. Always check the retailer's website before buying.</div>
-  </div>
+ <div class="section">
+  <div class="heading"><h2>Trending Products</h2></div>
+  <div class="products" id="homeProducts"></div>
+  <div class="note">Images are illustrative examples. Prices and availability must be checked on the retailer's website.</div>
+ </div>
 
-  <div class="section">
-    <div class="section-head"><h2>Why Shop with Pravixo?</h2></div>
-    <div class="feature-grid">
-      <div class="feature"><div class="emoji">🔎</div><h3>Smart Search</h3><p class="muted">Find products across popular shopping stores.</p></div>
-      <div class="feature"><div class="emoji">⚖️</div><h3>Compare Prices</h3><p class="muted">Compare prices you enter from different stores.</p></div>
-      <div class="feature"><div class="emoji">❤️</div><h3>Save Wishlist</h3><p class="muted">Keep your favourite products in one place.</p></div>
-    </div>
+ <div class="section">
+  <div class="heading"><h2>Why Choose PRAVIXO?</h2></div>
+  <div class="features">
+   <div class="feature"><span>🔎</span><h3>Smart Search</h3><p class="muted">Explore different stores.</p></div>
+   <div class="feature"><span>⚖️</span><h3>Price Comparison</h3><p class="muted">Compare prices you enter.</p></div>
+   <div class="feature"><span>❤️</span><h3>Wishlist</h3><p class="muted">Save favourite products.</p></div>
   </div>
+ </div>
 </section>
 
-<!-- STORES -->
 <section class="page" id="stores">
-  <div class="section-head"><h2>Explore All Stores</h2></div>
-  <p class="muted">Choose a store to visit its official website.</p>
-  <div class="store-grid" id="allStores" style="margin-top:20px"></div>
-  <div class="store-note">PRAVIXO BAZAR is an independent shopping discovery website. It is not affiliated with the retailers listed here. Their names and logos belong to their respective owners.</div>
+ <div class="heading"><h2>Explore All Stores</h2></div>
+ <p class="muted">Choose your favourite shopping website.</p>
+ <div class="stores" id="allStores" style="margin-top:20px"></div>
+ <div class="note">All store trademarks and logos belong to their respective owners.</div>
 </section>
 
-<!-- SMART SEARCH -->
 <section class="page" id="search">
-  <div class="panel">
-    <h2>🔎 Smart Product Search</h2>
-    <p class="muted">Search for a product and explore matching results on different shopping websites.</p>
-    <div class="form-row">
-      <input class="field" id="smartQuery" placeholder="Example: Wireless headphones">
-      <button class="btn" onclick="runSmartSearch()">Search Products</button>
-    </div>
-    <div id="smartResults" class="result-list"></div>
+ <div class="panel">
+  <h2>🔎 Smart Search</h2>
+  <p class="muted">Search a product across popular shopping stores.</p>
+  <div class="fields">
+   <input class="field" id="smartQuery" placeholder="Enter product name">
+   <button class="btn" onclick="runSearch()">Search</button>
   </div>
+  <div class="results" id="smartResults"></div>
+ </div>
 </section>
 
-<!-- COMPARE -->
 <section class="page" id="compare">
-  <div class="panel">
-    <h2>⚖️ Price Comparison</h2>
-    <p class="muted">Enter the prices you find on different stores. We will sort them from lowest to highest.</p>
-    <div class="form-row">
-      <input class="field" id="compareProduct" placeholder="Product name">
-    </div>
-    <div class="form-row">
-      <input class="field" id="compareStore" placeholder="Store name">
-      <input class="field" id="comparePrice" type="number" min="0" placeholder="Price (₹)">
-      <button class="btn" onclick="addCompare()">Add Price</button>
-    </div>
-    <div id="compareResults" class="result-list"></div>
-    <button class="btn btn-outline btn-small" onclick="clearCompare()" style="margin-top:15px">Clear Comparison</button>
-    <div class="store-note">Prices are entered manually by you. This page does not automatically fetch live prices.</div>
+ <div class="panel">
+  <h2>⚖️ Compare Prices</h2>
+  <p class="muted">Enter prices from different stores to compare them.</p>
+  <div class="fields"><input class="field" id="compareProduct" placeholder="Product name"></div>
+  <div class="fields">
+   <input class="field" id="compareStore" placeholder="Store name">
+   <input class="field" id="comparePrice" type="number" min="0" placeholder="Price ₹">
+   <button class="btn" onclick="addCompare()">Add</button>
   </div>
+  <div class="results" id="compareResults"></div>
+  <button class="btn outline small" onclick="clearCompare()">Clear All</button>
+  <div class="note">Manual price comparison only. Live prices are not connected.</div>
+ </div>
 </section>
 
-<!-- BUDGET -->
 <section class="page" id="budget">
-  <div class="panel">
-    <h2>💰 Budget Shopping</h2>
-    <p class="muted">Find products within your budget by opening store searches.</p>
-    <div class="form-row">
-      <input class="field" id="budgetQuery" placeholder="What do you want to buy?">
-      <input class="field" id="budgetAmount" type="number" min="1" placeholder="Your budget (₹)">
-      <button class="btn" onclick="runBudget()">Find Products</button>
-    </div>
-    <div id="budgetResults" class="result-list"></div>
+ <div class="panel">
+  <h2>💰 Budget Shopping</h2>
+  <p class="muted">Explore products within your budget.</p>
+  <div class="fields">
+   <input class="field" id="budgetQuery" placeholder="Product name">
+   <input class="field" id="budgetAmount" type="number" min="1" placeholder="Budget ₹">
+   <button class="btn" onclick="runBudget()">Find</button>
   </div>
+  <div class="results" id="budgetResults"></div>
+ </div>
 </section>
 
-<!-- WISHLIST -->
 <section class="page" id="wishlist">
-  <div class="section-head"><h2>❤️ My Wishlist</h2></div>
-  <p class="muted">Your saved products stay in this browser.</p>
-  <div id="wishlistResults" class="result-list"></div>
+ <div class="heading"><h2>❤️ My Wishlist</h2></div>
+ <div id="wishlistResults" class="results"></div>
 </section>
 
-<!-- ALERTS -->
 <section class="page" id="alerts">
-  <div class="panel">
-    <h2>🔔 Price Alerts</h2>
-    <p class="muted">Save a target price and manually check whether the product has reached it.</p>
-    <div class="form-row">
-      <input class="field" id="alertName" placeholder="Product name">
-      <input class="field" id="alertTarget" type="number" min="1" placeholder="Target price (₹)">
-      <button class="btn" onclick="addAlert()">Save Alert</button>
-    </div>
-    <div id="alertResults" class="result-list"></div>
-    <div class="store-note">These are saved reminders inside this browser. Automatic price tracking and push notifications are not connected.</div>
+ <div class="panel">
+  <h2>🔔 Price Alerts</h2>
+  <p class="muted">Save a target price and manually update the current price.</p>
+  <div class="fields">
+   <input class="field" id="alertName" placeholder="Product name">
+   <input class="field" id="alertTarget" type="number" min="1" placeholder="Target ₹">
+   <button class="btn" onclick="addAlert()">Save</button>
   </div>
+  <div class="results" id="alertResults"></div>
+  <div class="note">These reminders are stored in your browser. Automatic notifications are not connected.</div>
+ </div>
 </section>
 
-<!-- ASSISTANT -->
 <section class="page" id="assistant">
-  <div class="panel">
-    <h2>🤖 Shopping Assistant</h2>
-    <p class="muted">Tell us what you want to shop for. We'll create useful store search links.</p>
-    <div class="form-row">
-      <input class="field" id="assistantQuery" placeholder="Example: Best phone under ₹15000">
-      <button class="btn" onclick="runAssistant()">Find Options</button>
-    </div>
-    <div id="assistantResults" class="result-list"></div>
-    <div class="store-note">This is a search-link assistant, not an AI chatbot. It does not independently verify products or prices.</div>
+ <div class="panel">
+  <h2>🤖 Shopping Assistant</h2>
+  <p class="muted">Enter what you want to buy and explore shopping links.</p>
+  <div class="fields">
+   <input class="field" id="assistantQuery" placeholder="Example: Phone under ₹15000">
+   <button class="btn" onclick="runAssistant()">Find</button>
   </div>
+  <div class="results" id="assistantResults"></div>
+  <div class="note">This is a search-link assistant, not an AI chatbot.</div>
+ </div>
 </section>
 
-<!-- ABOUT -->
 <section class="page" id="about">
-  <div class="about-hero">
-    <h1>About PRAVIXO BAZAR</h1>
-    <p>PRAVIXO BAZAR is a shopping discovery platform designed to make online shopping easier. Explore stores, search for products, compare prices manually and save your favourite finds — all in one place.</p>
-  </div>
-  <div class="feature-grid" style="margin-top:20px">
-    <div class="feature"><div class="emoji">🎯</div><h3>Our Mission</h3><p class="muted">To make product discovery simple and help shoppers explore multiple stores conveniently.</p></div>
-    <div class="feature"><div class="emoji">🚀</div><h3>Our Vision</h3><p class="muted">To build a useful destination for discovering products and shopping opportunities.</p></div>
-    <div class="feature"><div class="emoji">💡</div><h3>What Makes Us Different?</h3><p class="muted">Search links, manual price comparison, budget searches and wishlist tools in one interface.</p></div>
-  </div>
-  <div class="panel">
-    <h2>Important Information</h2>
-    <p class="muted">PRAVIXO BAZAR is an independent platform and is not owned by or officially connected to Amazon, Flipkart, Myntra or any other listed retailer. All retailer trademarks and logos belong to their respective owners. Product availability, prices, shipping and returns are controlled by the respective stores.</p>
-  </div>
+ <div class="abouthero">
+  <h1>About PRAVIXO BAZAR</h1>
+  <p>PRAVIXO BAZAR is an independent shopping discovery platform created to make online shopping easier. Discover products, explore stores, compare prices manually and save your favourite products in one place.</p>
+ </div>
+ <div class="features section">
+  <div class="feature"><span>🎯</span><h3>Our Mission</h3><p class="muted">To make online product discovery simple and convenient.</p></div>
+  <div class="feature"><span>🚀</span><h3>Our Vision</h3><p class="muted">To build a useful destination for discovering shopping opportunities.</p></div>
+  <div class="feature"><span>💡</span><h3>Our Difference</h3><p class="muted">Search, manual comparison, budget shopping and wishlist tools in one place.</p></div>
+ </div>
+ <div class="panel">
+  <h2>Important Information</h2>
+  <p class="muted">PRAVIXO BAZAR is not officially affiliated with Amazon, Flipkart, Myntra or other listed retailers. All brand names and logos belong to their respective owners. Product prices and availability are controlled by the respective stores.</p>
+ </div>
+ <div class="panel" style="text-align:center;margin-top:20px">
+  <p style="color:var(--p);font-weight:bold;font-size:14px">FOUNDER OF PRAVIXO BAZAR</p>
+  <h2 style="font-size:25px;margin-top:8px">Prince Gupta</h2>
+ </div>
 </section>
 
 </main>
 
 <footer>
-  <div class="brand" style="justify-content:center;color:white"><div class="brand-icon" style="background:#805cf1">P</div> PRAVIXO BAZAR</div>
-  <p>Discover More. Compare Smarter. Shop Better.</p>
-  <p>© <span id="year"></span> PRAVIXO BAZAR. All rights reserved.</p>
-  <p><a href="#" onclick="go('about');return false">About Us</a> · <a href="#" onclick="go('stores');return false">Stores</a></p>
+ <div class="brand" style="justify-content:center;color:white"><div class="logo">P</div> PRAVIXO BAZAR</div>
+ <p>Discover More. Compare Smarter. Shop Better.</p>
+ <p>© <span id="year"></span> PRAVIXO BAZAR. All rights reserved.</p>
+ <p style="margin-top:12px"><a href="#" onclick="go('about');return false">About Us</a> · <a href="#" onclick="go('stores');return false">Stores</a></p>
 </footer>
 
-<nav class="mobile-nav">
-  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
-  <button data-page="stores" onclick="go('stores')"><span>🏬</span>Stores</button>
-  <button data-page="compare" onclick="go('compare')"><span>⚖️</span>Compare</button>
-  <button data-page="wishlist" onclick="go('wishlist')"><span>♡</span>Wishlist</button>
-  <button data-page="about" onclick="go('about')"><span>☰</span>More</button>
+<nav class="mobile">
+ <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>Home</button>
+ <button data-page="stores" onclick="go('stores')"><span>🏬</span>Stores</button>
+ <button data-page="compare" onclick="go('compare')"><span>⚖️</span>Compare</button>
+ <button data-page="wishlist" onclick="go('wishlist')"><span>♡</span>Wishlist</button>
+ <button onclick="openMenu()"><span>☰</span>More</button>
 </nav>
 
 <script>
-const stores = [
-  {name:"Amazon",domain:"amazon.in",url:"https://www.amazon.in/s?k="},
-  {name:"Flipkart",domain:"flipkart.com",url:"https://www.flipkart.com/search?q="},
-  {name:"Meesho",domain:"meesho.com",url:"https://www.meesho.com/search?q="},
-  {name:"Myntra",domain:"myntra.com",url:"https://www.myntra.com/"},
-  {name:"AJIO",domain:"ajio.com",url:"https://www.ajio.com/search/?text="},
-  {name:"Nykaa",domain:"nykaa.com",url:"https://www.nykaa.com/search/result/?q="},
-  {name:"JioMart",domain:"jiomart.com",url:"https://www.jiomart.com/search/"},
-  {name:"Tata CLiQ",domain:"tatacliq.com",url:"https://www.tatacliq.com/search/?searchCategory=all&text="},
-  {name:"Shopsy",domain:"shopsy.in",url:"https://www.shopsy.in/search?q="},
-  {name:"Blinkit",domain:"blinkit.com",url:"https://blinkit.com/"},
-  {name:"Zepto",domain:"zepto.com",url:"https://www.zepto.com/"},
-  {name:"BigBasket",domain:"bigbasket.com",url:"https://www.bigbasket.com/ps/?q="}
+"use strict";
+
+const stores=[
+ {name:"Amazon",domain:"amazon.in",url:"https://www.amazon.in/s?k="},
+ {name:"Flipkart",domain:"flipkart.com",url:"https://www.flipkart.com/search?q="},
+ {name:"Meesho",domain:"meesho.com",url:"https://www.meesho.com/search?q="},
+ {name:"Myntra",domain:"myntra.com",url:"https://www.myntra.com/"},
+ {name:"AJIO",domain:"ajio.com",url:"https://www.ajio.com/search/?text="},
+ {name:"Nykaa",domain:"nykaa.com",url:"https://www.nykaa.com/search/result/?q="},
+ {name:"JioMart",domain:"jiomart.com",url:"https://www.jiomart.com/search/"},
+ {name:"Tata CLiQ",domain:"tatacliq.com",url:"https://www.tatacliq.com/search/?searchCategory=all&text="},
+ {name:"Shopsy",domain:"shopsy.in",url:"https://www.shopsy.in/search?q="},
+ {name:"Blinkit",domain:"blinkit.com",url:"https://blinkit.com/"},
+ {name:"Zepto",domain:"zepto.com",url:"https://www.zepto.com/"},
+ {name:"BigBasket",domain:"bigbasket.com",url:"https://www.bigbasket.com/ps/?q="}
 ];
 
-const products = [
-  {id:1,name:"Wireless Hea
+const products=[
+ {id:1,name:"Wireless Headphones",category:"Electronics",image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700",query:"wireless headphones"},
+ {id:2,name:"Classic Wrist Watch",category:"Watches",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700",query:"wrist watch"},
+ {id:3,name:"Running Shoes",category:"Fashion",image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700",query:"running shoes"},
+ {id:4,name:"Smartphone",category:"Mobiles",image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700",query:"smartphone"},
+ {id:5,name:"Sunglasses",category:"Fashion",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=700",query:"sunglasses"},
+ {id:6,name:"Camera",category:"Electronics",image:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=700",query:"digital camera"},
+ {id:7,name:"Backpack",category:"Fashion",image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700",query:"backpack"},
+ {id:8,name:"Perfume",category:"Beauty",image:"https://images.unsplash.com/photo-1541643600914-78b084683601?w=700",query:"perfume"}
+];
+
+function load(key,fallback=[]){
+ try{return JSON.parse(localStorage.getItem(key))||fallback}
+ catch(e){return fallback}
+}
+let wishlist=load("pravixoWishlist");
+let comparisons=load("pravixoCompare");
+let alerts=load("pravixoAlerts");
+
+function save(){
+ try{
+  localStorage.setItem("pravixoWishlist",JSON.stringify(wishlist));
+  localStorage.setItem("pravixoCompare",JSON.stringify(comparisons));
+  localStorage.setItem("pravixoAlerts",JSON.stringify(alerts));
+ }catch(e){alert("Browser storage is unavailable.");}
+}
+
+function openMenu(){
+ document.getElementById("sidebar").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeMenu(){
+ document.getElementById("sidebar").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+function go(id){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(!page)return;
+ page.classList.add("active");
+ document.querySelectorAll(".mobile button[data-page]").forEach(x=>{
+  x.classList.toggle("active",x.dataset.page===id);
+ });
+ closeMenu();
+ if(id==="wishlist")renderWishlist();
+ if(id==="compare")renderCompare();
+ if(id==="alerts")renderAlerts();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function storeCard(s){
+ const logo="https://www.google.com/s2/favicons?domain="+s.domain+"&sz=128";
+ return `<div class="store" onclick="openStore('${s.name}')">
+ <img src="${logo}" alt="${s.name}" onerror="this.style.visibility='hidden'">
+ <b>${s.name}</b></div>`;
+}
+function renderStores(){
+ document.getElementById("homeStores").innerHTML=stores.slice(0,6).map(storeCard).join("");
+ document.getElementById("allStores").innerHTML=stores.map
