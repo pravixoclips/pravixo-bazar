@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pravixo Bazar - Smart Shopping</title>
+<meta name="description" content="Search products across Amazon, Flipkart and Meesho from one place.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#111827;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:#38bdf8}
+.hero{text-align:center;padding:65px 18px 35px;background:linear-gradient(135deg,#101827,#243b62);color:white}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero p{color:#d1d5db;line-height:1.6}
+.search{max-width:650px;margin:28px auto 0;display:flex;background:white;padding:7px;border-radius:12px;gap:5px}
+.search input{flex:1;min-width:0;border:0;outline:0;padding:13px;font-size:16px}
+.search button{background:#0284c7;color:white;border:0;padding:13px 22px;border-radius:9px;font-weight:bold}
+.container{max-width:1050px;margin:auto;padding:30px 18px}
+.heading{font-size:23px;margin-bottom:8px}
+.sub{color:#64748b;font-size:14px;margin-bottom:22px}
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.store{background:white;border-radius:15px;padding:24px 12px;text-align:center;box-shadow:0 4px 16px #0000000b}
+.store h3{font-size:20px;margin-bottom:10px}
+.store p{font-size:13px;color:#64748b;margin-bottom:18px}
+.store a{display:block;padding:12px 5px;border-radius:8px;color:white;text-decoration:none;font-weight:bold}
+.amazon{background:#232f3e}
+.flipkart{background:#2874f0}
+.meesho{background:#9b247c}
+.tip{margin-top:25px;padding:18px;background:#e0f2fe;border-radius:12px;color:#075985;font-size:14px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+@media(max-width:600px){
+.hero h1{font-size:28px}
+.stores{grid-template-columns:1fr}
+header{padding:18px}
+.search button{padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">PRAVIXO <span>BAZAR</span></div>
+<div>Smart Shopping</div>
+</header>
 
+<section class="hero">
+<h1>Find Anything. Compare Everything.</h1>
+<p>Search your favourite products across shopping platforms.</p>
+<div class="search">
+<input id="product" type="search" placeholder="Search mobile, shoes, clothes..." onkeydown="if(event.key==='Enter')searchAll()">
+<button onclick="searchAll()">Search</button>
+</div>
+</section>
+
+<main class="container">
+<h2 class="heading">Shop Across Platforms</h2>
+<p class="sub">Enter a product name and choose where you want to shop.</p>
+
+<div class="stores">
+<div class="store">
+<h3>Amazon</h3>
+<p>Explore products on Amazon</p>
+<a class="amazon" id="amazon" href="https://www.amazon.in/" target="_blank" rel="noopener">Search Amazon</a>
+</div>
+
+<div class="store">
+<h3>Flipkart</h3>
+<p>Explore products on Flipkart</p>
+<a class="flipkart" id="flipkart" href="https://www.flipkart.com/" target="_blank" rel="noopener">Search Flipkart</a>
+</div>
+
+<div class="store">
+<h3>Meesho</h3>
+<p>Explore products on Meesho</p>
+<a class="meesho" id="meesho" href="https://www.meesho.com/" target="_blank" rel="noopener">Search Meesho</a>
+</div>
+</div>
+
+<div class="tip">
+<strong>How it works:</strong><br>
+Search any product and select a shopping platform. You will be redirected to that platform to explore available products.
+</div>
+</main>
+
+<footer>
+© 2026 Pravixo Bazar. All rights reserved.
+</footer>
+
+<script>
+function searchAll(){
+const input=document.getElementById("product").value.trim();
+if(!input){
+alert("Please enter a product name!");
+return;
+}
+const q=encodeURIComponent(input);
+document.getElementById("amazon").href="https://www.amazon.in/s?k="+q;
+document.getElementById("flipkart").href="https://www.flipkart.com/search?q="+q;
+document.getElementById("meesho").href="https://www.meesho.com/search?q="+q;
+document.getElementById("amazon").innerText="Search on Amazon";
+document.getElementById("flipkart").innerText="Search on Flipkart";
+document.getElementById("meesho").innerText="Search on Meesho";
+}
+</script>
+</body>
+  </html>
